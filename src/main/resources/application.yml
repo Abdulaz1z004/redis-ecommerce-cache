@@ -1,0 +1,42 @@
+spring:
+  config:
+    import:
+      - optional:file:.env[properties]
+      -
+  application:
+    name: redis-ecommerce-cache
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/${POSTGRES_DB:ecommerce_db}
+    username: ${POSTGRES_USER:ecommerce_user}
+    password: ${POSTGRES_PASSWORD:abdu01072004}
+    driver-class-name: org.postgresql.Driver
+
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+    open-in-view: false
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: ${REDIS_PASSWORD:redis}
+      connect-timeout: 2s
+      timeout: 2s
+
+  cache:
+    type: redis
+
+server:
+  port: 8080
